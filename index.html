@@ -89,9 +89,14 @@ button:active {
   white-space: nowrap;
 }
 
+.truck-icon {
+  display: inline-block;
+  transform: scaleX(-0.9);
+}
+
 @keyframes drive {
   to {
-    left: calc(50% - 60px);
+    left: calc(50% - 125px);
   }
 }
 
@@ -101,7 +106,7 @@ button:active {
 
 @keyframes leave {
   from {
-    left: calc(50% - 60px);
+    left: calc(50% - 125px);
   }
   to {
     left: 110%;
@@ -528,7 +533,9 @@ input:focus {
   <div class="parcel" id="parcel">📦</div>
   <button id="recvBtn">กดรับพัสดุ 📬</button>
   <div class="road"></div>
-  <div class="truck" id="truck">🚚💨</div>
+  <div class="truck" id="truck">
+  <span class="truck-icon">🚚💨</span>
+</div>
 </section>
 
 <section class="stage" id="s2">
