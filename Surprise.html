@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>พัสดุถึงหัวใจ 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%}
+body{background:#fff6c9;color:#5b4a2e;font-family:'Mali','Sarabun',system-ui,sans-serif;overflow-x:hidden}
+.stage{display:none;min-height:100vh;min-height:100svh;padding:24px 16px;position:relative;align-items:center;justify-content:center;flex-direction:column;text-align:center;width:100%;overflow:hidden}
+.stage.on{display:flex}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:999px;padding:14px 28px;font-size:18px;font-weight:600;background:#ffb84d;color:#fff;box-shadow:0 5px 0 #e09a2c;transition:.15s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #e09a2c}
+.road{position:absolute;bottom:18%;left:0;right:0;height:6px;background:#f3dc8a;border-radius:3px}
+.truck{position:absolute;bottom:calc(18% + 6px);left:-260px;font-size:90px;animation:drive 3s ease-out forwards;white-space:nowrap}
+@keyframes drive{to{left:calc(50% - 60px)}}
+.truck.out{animation:leave 1.4s ease-in forwards}
+@keyframes leave{from{left:calc(50% - 60px)}to{left:110%}}
+.parcel{font-size:110px;opacity:0;transform:translateY(-120px);transition:all .8s cubic-bezier(.3,1.6,.5,1)}
+.parcel.show{opacity:1;transform:none;animation:bob 2s 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+#recvBtn{opacity:0;pointer-events:none;margin-top:18px;transition:.5s}
+#recvBtn.show{opacity:1;pointer-events:auto}
+h1,h2{margin:.3em 0}
+.box{background:#fffdf0;border-radius:24px;padding:28px 22px;box-shadow:0 10px 30px rgba(224,154,44,.25);width:100%;max-width:380px}
+input{font-family:inherit;font-size:22px;text-align:center;letter-spacing:6px;padding:12px;border-radius:16px;border:3px solid #ffd77a;background:#fff;color:#5b4a2e;width:100%;margin:14px 0;outline:none}
+input:focus{border-color:#ffb84d}
+.err{color:#d9534f;min-height:24px;font-size:15px}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.card{background:#fffdf0;border-radius:24px;max-width:460px;width:100%;padding:30px 22px;margin:10px auto;box-shadow:0 10px 30px rgba(224,154,44,.25);border:3px dashed #ffd77a;text-align:center}
+.card p{line-height:1.8;font-size:17px;margin:.7em 0}
+.heart{display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.ph{aspect-ratio:1;border-radius:18px;background:linear-gradient(135deg,#ffe99a,#ffd1a1);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;cursor:pointer;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.1);transition:.2s}
+.ph:hover{transform:rotate(-2deg) scale(1.03)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.bottom{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:26px 0 10px}
+.gift{font-size:76px;cursor:pointer;background:none;box-shadow:none;padding:0;animation:bob 2s infinite}
+.gift:active{transform:none;box-shadow:none}
+.timer{margin-top:16px;background:#fff;border-radius:18px;padding:16px;border:3px solid #ffd77a;display:none}
+.timer.on{display:block}
+.big{font-size:34px;font-weight:600;color:#e8892b}
+.sm{font-size:15px;opacity:.85}
+.modal{position:fixed;inset:0;background:rgba(91,74,46,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal.on{display:flex}
+.modal .in{background:#fffdf0;border-radius:24px;padding:24px;max-width:400px;width:100%;text-align:center;max-height:90vh;overflow:auto}
+.modal .in img{max-width:100%;max-height:55vh;border-radius:16px}
+.modal .in .big-emoji{font-size:90px}
+.link{background:none;color:#e8892b;box-shadow:none;font-size:15px;padding:8px;text-decoration:underline}
+.link:active{transform:none;box-shadow:none}
+.fall{position:fixed;top:-30px;font-size:22px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* Responsive layout for phones and small tablets */
+@media (max-width: 600px) {
+  .stage {
+    padding: 20px 14px;
+  }
+
+  .truck {
+    left: -190px;
+    font-size: clamp(58px, 17vw, 78px);
+  }
+
+  @keyframes drive {
+    to { left: calc(50% - 48px); }
+  }
+
+  @keyframes leave {
+    from { left: calc(50% - 48px); }
+    to { left: 120%; }
+  }
+
+  .parcel { font-size: clamp(76px, 22vw, 100px); }
+
+  button {
+    max-width: 100%;
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+
+  .box {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .box h2 { font-size: 21px; }
+  .box .sm { font-size: 14px; }
+
+  input {
+    width: 100%;
+    font-size: 20px;
+    letter-spacing: 5px;
+    padding: 11px 8px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 460px;
+    padding: 22px 15px;
+    margin: 0 auto;
+    border-radius: 20px;
+  }
+
+  .card h1 { font-size: 25px; }
+  .card p { font-size: 15px; line-height: 1.75; }
+  #cName { font-size: 18px !important; }
+
+  .photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 18px 0;
+  }
+
+  .ph {
+    min-width: 0;
+    border-width: 3px;
+    border-radius: 14px;
+    font-size: 34px;
+  }
+
+  .bottom {
+    gap: 10px;
+    margin: 20px 0 8px;
+  }
+
+  #daysBtn {
+    width: 100%;
+  }
+
+  .gift { font-size: 64px; }
+
+  .timer {
+    padding: 12px 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .big { font-size: clamp(25px, 8vw, 32px); }
+
+  .modal { padding: 12px; }
+  .modal .in {
+    padding: 18px 14px;
+    max-height: 88svh;
+  }
+  .modal .in .big-emoji { font-size: 72px; }
+
+  #s3 h2 { font-size: 21px; padding: 0 8px; }
+}
+
+@media (max-width: 360px) {
+  .stage { padding-left: 10px; padding-right: 10px; }
+  .box { padding: 20px 14px; }
+  .card { padding: 19px 12px; }
+  .card h1 { font-size: 22px; }
+  .ph { border-width: 2px; }
+}
+
+</style>
+</head>
+<body>
+
+<section class="stage on" id="s1">
+  <div class="parcel" id="parcel">📦</div>
+  <button id="recvBtn">กดรับพัสดุ 📬</button>
+  <div class="road"></div>
+  <div class="truck" id="truck">🚚💨</div>
+</section>
+
+<section class="stage" id="s2">
+  <div class="box" id="codeBox">
+    <div style="font-size:60px">🔐</div>
+    <h2>พัสดุนี้ล็อกไว้อยู่!</h2>
+    <p class="sm">ใส่รหัสลับของเราสองคนเพื่อเปิดกล่อง</p>
+    <input id="pw" type="password" inputmode="numeric" placeholder="••••••" autocomplete="off">
+    <div class="err" id="err"></div>
+    <button id="pwBtn">ปลดล็อก 🔓</button>
+  </div>
+</section>
+
+<section class="stage" id="s3">
+  <div style="font-size:110px" class="heart">💌</div>
+  <h2>ข้างในมีการ์ดถึงเธอด้วยนะ</h2>
+  <button id="cardBtn">กดรับการ์ด ❤️</button>
+</section>
+
+<section class="stage" id="s4" style="justify-content:flex-start">
+  <div class="card">
+    <div style="font-size:50px"><span class="heart">❤️</span></div>
+    <h1 id="cTitle"></h1>
+    <p id="cName" style="font-weight:600;font-size:20px"></p>
+    <div id="cBody"></div>
+    <p class="sm">— <span id="cFrom"></span> 🌼</p>
+    <div class="photos" id="photos"></div>
+    <div class="bottom">
+      <button class="gift" id="giftBtn" aria-label="เปิดของขวัญ">🎁</button>
+      <button id="daysBtn">เราคบกันมากี่วันแล้วน้า ?</button>
+    </div>
+    <div class="timer" id="timer">
+      <div class="sm">ตั้งแต่วันแรกที่เราคบกัน</div>
+      <div class="big" id="ty"></div>
+      <div class="sm" id="tTotal"></div>
+      <div class="sm" id="tClock" style="margin-top:6px"></div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+
+<script>
+/* ===== แก้ไขตรงนี้ได้เลย ===== */
+const CONFIG = {
+  password: "280768",              // รหัสลับ
+  startDate: "2025-07-28",       // วันแรกที่คบกัน (ปี-เดือน-วัน)
+  title: "สุขสันต์วันครบรอบนะ",
+  name: "ถึง แฟนนนน",
+  from: "จาก ตุ้ยนุ้ย",
+  body: [
+    "ขอบคุณที่อยู่ข้างกันมาตลอดนะ ทั้งวันที่สนุกและวันที่เหนื่อย",
+    "ทุกวันที่มีเธอ มันคือวันที่ดีที่สุดของเราเลย",
+    "ขอให้เราได้สร้างความทรงจำดีๆ พากันอ้วนๆๆๆ ด้วยกันไปอีกนานแสนนาน",
+    "รักแฟนที่สุดในโลกกกกกก ❤️"
+  ],
+  gift: "วันนี้อยากกินอะไรกน้า เดี๋ยวพาไปเลี้ยงเอง อิอิ 🥰",
+  photos: [ // ใส่รูปได้ 2 วิธี: แก้เป็น data URI ในโค้ด หรือกดที่ช่องรูปแล้วเลือกรูปจากเครื่อง
+    {src:"images/photo1.jpg", emoji:"🥰", cap:"วันแรกที่เจอกัน อิอิ"},
+    {src:"images/photo2.jpg", emoji:"🍰", cap:"พากันอ้วนไปอีกกกกก"},
+    {src:"images/photo3.jpg", emoji:"🌷", cap:"บวมกันต่อไปอีกยาวๆ"},
+    {src:"images/photo4.jpg", emoji:"📸", cap:"รูปนี้น่ารักมากกกกก"},
+  ]
+};
+/* ============================= */
+
+const $ = id => document.getElementById(id);
+const show = id => { document.querySelectorAll('.stage').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo(0,0); };
+
+function rain(list){
+  for(let i=0;i<24;i++){
+    const e=document.createElement('div');e.className='fall';
+    e.textContent=list[i%list.length];
+    e.style.left=Math.random()*100+'vw';
+    e.style.animationDuration=(3+Math.random()*3)+'s';
+    e.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(e);setTimeout(()=>e.remove(),8000);
+  }
+}
+
+// Stage 1
+setTimeout(()=>$('parcel').classList.add('show'),2800);
+setTimeout(()=>$('recvBtn').classList.add('show'),3500);
+$('recvBtn').onclick=()=>{ $('truck').classList.add('out'); setTimeout(()=>show('s2'),500); };
+
+// Stage 2
+function tryPw(){
+  if($('pw').value===CONFIG.password){ rain(['💛','✨','🌼']); show('s3'); }
+  else{
+    $('err').textContent='รหัสไม่ถูกน้า ลองใหม่อีกครั้งนะ 🥺';
+    const b=$('codeBox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+    $('pw').value='';
+  }
+}
+$('pwBtn').onclick=tryPw;
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')tryPw();});
+
+// Stage 3 -> 4
+$('cardBtn').onclick=()=>{ show('s4'); rain(['💛','🌼','🎉','🌷']); };
+
+// Card content
+$('cTitle').textContent=CONFIG.title;
+$('cName').textContent=CONFIG.name;
+$('cFrom').textContent=CONFIG.from;
+$('cBody').innerHTML=CONFIG.body.map(t=>'<p></p>').join('');
+[...$('cBody').children].forEach((p,i)=>p.textContent=CONFIG.body[i]);
+
+// Photos
+const modal=$('modal'), mIn=$('modalIn');
+function renderPhotos(){
+  $('photos').innerHTML='';
+  CONFIG.photos.forEach((p,i)=>{
+    const d=document.createElement('div');d.className='ph';
+    if(p.src){const im=document.createElement('img');im.src=p.src;im.alt=p.cap;d.appendChild(im);}else d.textContent=p.emoji;
+    d.onclick=()=>openPhoto(i);
+    $('photos').appendChild(d);
+  });
+}
+function openPhoto(i){
+  const p=CONFIG.photos[i];
+  mIn.innerHTML='';
+  if(p.src){const im=document.createElement('img');im.src=p.src;im.alt=p.cap;mIn.appendChild(im);}
+  else{const e=document.createElement('div');e.className='big-emoji';e.textContent=p.emoji;mIn.appendChild(e);}
+  const c=document.createElement('p');c.textContent=p.cap;mIn.appendChild(c);
+  const f=document.createElement('input');f.type='file';f.accept='image/*';f.style.display='none';
+  f.onchange=()=>{const r=new FileReader();r.onload=()=>{p.src=r.result;renderPhotos();openPhoto(i);};if(f.files[0])r.readAsDataURL(f.files[0]);};
+  const b=document.createElement('button');b.className='link';b.textContent='เปลี่ยนรูปนี้';b.onclick=()=>f.click();
+  const x=document.createElement('button');x.textContent='ปิด';x.onclick=()=>modal.classList.remove('on');
+  mIn.append(f,b,document.createElement('br'),x);
+  modal.classList.add('on');
+}
+renderPhotos();
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on');};
+
+// Gift
+$('giftBtn').onclick=()=>{
+  mIn.innerHTML='';
+  const e=document.createElement('div');e.className='big-emoji';e.textContent='🎁';
+  const p=document.createElement('p');p.style.cssText='font-size:19px;line-height:1.8';p.textContent=CONFIG.gift;
+  const x=document.createElement('button');x.textContent='รักนะ 💛';x.onclick=()=>modal.classList.remove('on');
+  mIn.append(e,p,x);modal.classList.add('on');rain(['💛','✨']);
+};
+
+// Timer
+let tick;
+function update(){
+  const [y,m,d]=CONFIG.startDate.split('-').map(Number);
+  const start=new Date(y,m-1,d), now=new Date();
+  let yrs=now.getFullYear()-start.getFullYear();
+  let anniv=new Date(start);anniv.setFullYear(start.getFullYear()+yrs);
+  if(anniv>now){yrs--;anniv=new Date(start);anniv.setFullYear(start.getFullYear()+yrs);}
+  const rem=now-anniv;
+  const days=Math.floor(rem/864e5);
+  const h=Math.floor(rem%864e5/36e5), mi=Math.floor(rem%36e5/6e4), s=Math.floor(rem%6e4/1e3);
+  const total=Math.floor((now-start)/864e5);
+  $('ty').textContent=yrs+' ปี '+days+' วัน';
+  $('tTotal').textContent='รวมทั้งหมด '+total.toLocaleString('th-TH')+' วัน';
+  $('tClock').textContent=h+' ชั่วโมง '+mi+' นาที '+s+' วินาที 💛';
+}
+$('daysBtn').onclick=()=>{
+  const t=$('timer');
+  if(t.classList.toggle('on')){update();tick=setInterval(update,1000);rain(['💛']);}
+  else clearInterval(tick);
+};
+</script>
+</body>
+</html>
